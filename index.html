@@ -1,3 +1,4 @@
+%%html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,6 +45,10 @@
     .fa-note-sticky::before { content: "▧"; }
     .fa-receipt::before { content: "≡"; }
     .fa-arrow-right::before { content: "→"; }
+    .fa-comments::before { content: "💬"; }
+    .fa-times::before { content: "✕"; }
+    .fa-paper-plane::before { content: "➢"; }
+    .fa-calendar::before { content: "📅"; }
 
     body {
       background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
@@ -53,6 +58,7 @@
       align-items: center;
       justify-content: flex-start;
       padding: 2rem 1rem;
+      position: relative;
     }
 
     .main-container {
@@ -64,6 +70,7 @@
       box-shadow: 0 20px 40px rgba(0, 20, 30, 0.2), 0 6px 12px rgba(0, 0, 0, 0.05);
       padding: 2rem 2rem 2.5rem;
       border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-bottom: 4rem;
     }
 
     h1 {
@@ -77,8 +84,8 @@
       letter-spacing: -0.5px;
     }
 
-    h1 i {
-      color: #2a9d8f;
+    h1 i { 
+      color: #2a9d8f; 
       font-size: 2.2rem;
     }
 
@@ -193,7 +200,7 @@
       font-size: 0.95rem;
     }
 
-    .service-desc {
+    .service-desc { 
       font-size: 0.85rem;
       color: #406e7a;
       margin-top: 4px;
@@ -342,6 +349,12 @@
       gap: 1rem;
     }
 
+    .triple-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 0.8rem;
+    }
+
     .service-summary {
       background: #e3f2f2;
       border-radius: 1.5rem;
@@ -432,6 +445,182 @@
       padding-top: 1.2rem;
     }
 
+    /* ----- Chatbot Widget CSS ----- */
+    .chatbot-launcher {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px; 
+      height: 60px;
+      background: #1e6b6b;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s, background 0.2s;
+      z-index: 10000;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .chatbot-launcher:hover {
+      transform: scale(1.08);
+      background: #10505e;
+    }
+
+    .chatbot-container {
+      position: fixed;
+      bottom: 95px;
+      right: 25px;
+      width: 360px;
+      height: 500px;
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 30, 40, 0.25);
+      border: 1px solid #bcd4dd;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 10000;
+      animation: chatbotFadeIn 0.25s ease-out;
+    }
+
+    @keyframes chatbotFadeIn {
+      from { opacity: 0; transform: translateY(15px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chatbot-header {
+      background: #1e6b6b;
+      color: white;
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chatbot-header h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chatbot-close { 
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .chatbot-close:hover {
+      color: white;
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      background: #f4f8fa;
+      display: flex; 
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 0.75rem 1rem;
+      border-radius: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .chat-msg.bot {
+      background: #e3f2f2;
+      color: #0b3b4b;
+      align-self: flex-start;
+      border-top-left-radius: 0.2rem;
+      border: 1px solid #cce5e5;
+    }
+
+    .chat-msg.user {
+      background: #1e6b6b;
+      color: white;
+      align-self: flex-end;
+      border-top-right-radius: 0.2rem;
+    }
+
+    .chatbot-quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #edf3f6;
+      border-top: 1px solid #d9e6eb;
+    }
+
+    .quick-reply-btn {
+      background: white;
+      border: 1px solid #a8c7d1;
+      border-radius: 1rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      color: #1e6b6b;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .quick-reply-btn:hover {
+      background: #e3f2f2;
+      border-color: #1e6b6b;
+    }
+
+    .chatbot-input-area {
+      display: flex;
+      border-top: 1px solid #bcd4dd;
+      padding: 0.6rem 0.8rem;
+      background: white;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chatbot-input-area input {
+      flex: 1;
+      border: 1px solid #cbdde5;
+      border-radius: 1.2rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .chatbot-input-area input:focus {
+      border-color: #2a9d8f;
+    }
+
+    .chatbot-send-btn {
+      background: #1e6b6b;
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .chatbot-send-btn:hover {
+      background: #10505e;
+    }
+
     /* responsive */
     @media (max-width: 850px) {
       .booking-grid {
@@ -451,6 +640,10 @@
         grid-template-columns: 1fr;
         gap: 0.8rem;
       }
+      .triple-row {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
       .main-container {
         padding: 1rem;
       }
@@ -461,6 +654,12 @@
       }
       .service-summary .total-price {
         font-size: 1.6rem;
+      }
+      .chatbot-container {
+        width: calc(100vw - 30px);
+        right: 15px;
+        left: 15px;
+        bottom: 85px;
       }
     }
   </style>
@@ -545,14 +744,18 @@
             </select>
           </div>
 
-          <!-- pickup & time -->
-          <div class="double-row">
+          <!-- pickup, date & time -->
+          <div class="triple-row">
             <div class="form-group">
               <label><i class="fas fa-location-dot"></i> Pick-up location</label>
               <input type="text" id="pickupLocation" placeholder="e.g. 123 Main St" required>
             </div>
             <div class="form-group">
-              <label><i class="fas fa-clock"></i> Preferred time (6am–9pm)</label>
+              <label><i class="fas fa-calendar"></i> Date</label>
+              <input type="date" id="pickupDate" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-clock"></i> Time (6am–9pm)</label>
               <input type="time" id="pickupTime" min="06:00" max="21:00" value="09:00" required>
             </div>
           </div>
@@ -603,8 +806,38 @@
     </div>
   </div>
 
+  <!-- Chatbot Floating Widget -->
+  <div class="chatbot-launcher" id="chatLauncher" title="Open Chat">
+    <i class="fas fa-comments"></i>
+  </div>
+
+  <div class="chatbot-container" id="chatContainer">
+    <div class="chatbot-header">
+      <h3><i class="fas fa-comments"></i> Kisii Shine Assistant</h3>
+      <button class="chatbot-close" id="chatClose" title="Close Chat"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        Hello! Welcome to Kisii Shine City Cleaners. How can I assist you with your booking today?
+      </div>
+    </div>
+    <div class="chatbot-quick-replies" id="quickReplies">
+      <button class="quick-reply-btn" data-text="Car wash prices?">Car wash prices?</button>
+      <button class="quick-reply-btn" data-text="Carpet rules?">Carpet rules?</button>
+      <button class="quick-reply-btn" data-text="Where are you?">Where are you?</button>
+      <button class="quick-reply-btn" data-text="Do you pick up?">Do you pick up?</button>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatInput" placeholder="Type your question...">
+      <button class="chatbot-send-btn" id="chatSendBtn" title="Send Message">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
   <script>
     (function() {
+      // Booking form selectors
       const serviceSelect = document.getElementById('serviceType');
       const carpetWeightInput = document.getElementById('carpetWeight');
       const totalPriceSpan = document.getElementById('totalPrice');
@@ -612,6 +845,12 @@
       const notificationArea = document.getElementById('notificationArea');
       const notificationMessage = document.getElementById('notificationMessage');
       const carpetPriceDisplay = document.getElementById('carpetPriceDisplay');
+      const pickupDateInput = document.getElementById('pickupDate');
+
+      // Set default minimum date to today
+      const today = new Date().toISOString().split('T')[0];
+      pickupDateInput.min = today;
+      pickupDateInput.value = today;
 
       function getCarpetWeight() {
         const val = parseFloat(carpetWeightInput.value);
@@ -674,13 +913,14 @@
 
         const service = serviceSelect.value;
         const pickupLocation = document.getElementById('pickupLocation').value.trim();
+        const pickupDate = document.getElementById('pickupDate').value;
         const pickupTime = document.getElementById('pickupTime').value;
         const clientName = document.getElementById('clientName').value.trim();
         const clientPhone = document.getElementById('clientPhone').value.trim();
         const instructions = document.getElementById('specialInstructions').value.trim() || 'No special instructions';
         const carpetWeight = getCarpetWeight();
 
-        if (!pickupLocation || !clientName || !clientPhone) {
+        if (!pickupLocation || !pickupDate || !clientName || !clientPhone) {
           bookingForm.reportValidity();
           return;
         }
@@ -726,7 +966,7 @@
         details.style.marginTop = '6px';
         details.append(
           `Thank you, ${clientName}. Your ${serviceDisplay} has been scheduled.\n`,
-          `Pick-up: ${pickupLocation} at ${pickupTime}\n`,
+          `Pick-up: ${pickupLocation} on ${pickupDate} at ${pickupTime}\n`,
           `Instructions: ${instructions}\n`,
           `Total: ${totalPrice.toLocaleString()} KSh\n`
         );
@@ -738,6 +978,87 @@
         notificationMessage.append(nextStep);
         notificationArea.classList.add('show');
         notificationArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // ---- CHATBOT CONTROLLER ----
+      const chatLauncher = document.getElementById('chatLauncher');
+      const chatContainer = document.getElementById('chatContainer');
+      const chatClose = document.getElementById('chatClose');
+      const chatMessages = document.getElementById('chatMessages');
+      const chatInput = document.getElementById('chatInput');
+      const chatSendBtn = document.getElementById('chatSendBtn');
+      const quickReplies = document.getElementById('quickReplies');
+
+      // Toggle chatbot container
+      chatLauncher.addEventListener('click', () => {
+        const isVisible = chatContainer.style.display === 'flex';
+        chatContainer.style.display = isVisible ? 'none' : 'flex';
+        if (!isVisible) {
+          chatInput.focus();
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      });
+
+      chatClose.addEventListener('click', () => {
+        chatContainer.style.display = 'none';
+      });
+
+      // Append message
+      function appendMsg(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-msg ${sender}`;
+        msgDiv.textContent = text;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // Automated reply engine
+      function botReply(userQuery) {
+        const query = userQuery.toLowerCase().trim();
+        let reply = "";
+
+        if (query.includes('price') || query.includes('cost') || query.includes('how much')) {
+          reply = "Our pricing is simple:\n• Ordinary Car Wash: 350 KSh\n• Vacuum Car Wash: 550 KSh\n• Carpet Cleaning: 1200 KSh per kg (requires weight over 20 kg).";
+        } else if (query.includes('carpet') || query.includes('weight') || query.includes('rules')) {
+          reply = "For carpets, we accept items over 20 kg. Pricing is calculated as 1,200 KSh per kg. Enter your estimated weight in the input form on the left to see the calculation!";
+        } else if (query.includes('location') || query.includes('where') || query.includes('address') || query.includes('kisii')) {
+          reply = "We are located at Kisii Town Central, and we support door-step pick-up & delivery within a 5 km radius.";
+        } else if (query.includes('pickup') || query.includes('pick up') || query.includes('delivery')) {
+          reply = "Yes! We support pick-up and delivery. Simply enter your address in the 'Pick-up location' field, select your date/time, and submit the form.";
+        } else if (query.includes('hour') || query.includes('time') || query.includes('open')) {
+          reply = "We operate daily from 6:00 AM to 9:00 PM, including weekends!";
+        } else if (query.includes('hello') || query.includes('hi') || query.includes('hey')) {
+          reply = "Hi there! Let me know if you have questions about car washes, carpet cleaning weight requirements, or our pickup details.";
+        } else {
+          reply = "Thank you for asking! For special requests, please fill out the form on the right, and our customer team will call you back within 15 minutes.";
+        }
+
+        setTimeout(() => {
+          appendMsg(reply, 'bot');
+        }, 500);
+      }
+
+      // Process input
+      function handleSend() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        appendMsg(text, 'user');
+        chatInput.value = '';
+        botReply(text);
+      }
+
+      chatSendBtn.addEventListener('click', handleSend);
+      chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSend();
+      });
+
+      // Handle quick replies clicks
+      quickReplies.addEventListener('click', (e) => {
+        if (e.target.classList.contains('quick-reply-btn')) {
+          const text = e.target.getAttribute('data-text');
+          appendMsg(text, 'user');
+          botReply(text);
+        }
       });
     })();
   </script>
