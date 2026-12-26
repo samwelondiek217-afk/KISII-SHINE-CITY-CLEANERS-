@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KISII SHINE CITY CLEANERS | Car & Carpet Booking</title>
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="icon" href="data:,">
   <style>
     * {
       margin: 0;
@@ -14,13 +13,45 @@
       font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
     }
 
+    .fas {
+      display: inline-block;
+      min-width: 1em;
+      font-style: normal;
+      text-align: center;
+    }
+
+    .fa-spray-can::before { content: "✦"; }
+    .fa-clock::before { content: "◷"; }
+    .fa-tag::before { content: "◆"; }
+    .fa-weight-hanging::before { content: "⚖"; }
+    .fa-list-check::before { content: "☑"; }
+    .fa-car::before { content: "▣"; }
+    .fa-broom::before { content: "⌁"; }
+    .fa-rug::before { content: "▤"; }
+    .fa-weight-scale::before { content: "⚖"; }
+    .fa-info-circle::before,
+    .fa-circle-info::before { content: "ⓘ"; }
+    .fa-concierge-bell::before { content: "♢"; }
+    .fa-location-dot::before { content: "⌖"; }
+    .fa-user::before { content: "○"; }
+    .fa-phone::before { content: "☎"; }
+    .fa-pen-to-square::before { content: "✎"; }
+    .fa-calculator::before { content: "⊞"; }
+    .fa-check-circle::before { content: "✓"; }
+    .fa-bell::before { content: "♢"; }
+    .fa-leaf::before { content: "◆"; }
+    .fa-truck::before { content: "▱"; }
+    .fa-note-sticky::before { content: "▧"; }
+    .fa-receipt::before { content: "≡"; }
+    .fa-arrow-right::before { content: "→"; }
+
     body {
-      background: linear-gradient(145:deg, #f6f9fc 0%, #e9f0f5 100%);
-      min-height: 100:vh;
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 2rem 1rem;
     }
 
@@ -485,8 +516,8 @@
         <div class="carpet-weight-box">
           <label><i class="fas fa-weight-scale"></i> Carpet weight (kg)</label>
           <div class="weight-input-wrapper">
-            <input type="number" id="carpetWeight" min="0" step="0.5" value="0" placeholder="e.g. 25">
-            <span class="weight-hint">min 20 kg → 1200/kg</span>
+            <input type="number" id="carpetWeight" min="20.5" step="0.5" value="0" placeholder="e.g. 25" aria-describedby="carpetWeightHint">
+            <span class="weight-hint" id="carpetWeightHint">over 20 kg → 1200/kg</span>
           </div>
           <div style="font-size:0.85rem; margin-top:8px; color:#3c6f7a;">
             <i class="fas fa-info-circle"></i> Price = 1200 × weight (only if weight > 20 kg)
@@ -534,7 +565,7 @@
             </div>
             <div class="form-group">
               <label><i class="fas fa-phone"></i> Phone number</label>
-              <input type="tel" id="clientPhone" placeholder="0712 345 678" required>
+              <input type="tel" id="clientPhone" placeholder="0712 345 678" autocomplete="tel" title="Enter a valid phone number with 9 to 15 digits" required>
             </div>
           </div>
 
@@ -583,8 +614,8 @@
       const carpetPriceDisplay = document.getElementById('carpetPriceDisplay');
 
       function getCarpetWeight() {
-        let val = parseFloat(carpetWeightInput.value);
-        if (isNaN(val) || val < 0) return 0;
+        const val = parseFloat(carpetWeightInput.value);
+        if (!Number.isFinite(val) || val < 0) return 0;
         return val;
       }
 
@@ -621,7 +652,16 @@
       }
 
       function updatePrice() {
+        const isCarpet = serviceSelect.value === 'carpet';
+        carpetWeightInput.disabled = !isCarpet;
+        carpetWeightInput.required = isCarpet;
+        if (!isCarpet) {
+          carpetWeightInput.setAttribute('aria-disabled', 'true');
+        } else {
+          carpetWeightInput.removeAttribute('aria-disabled');
+        }
         calculatePrice();
+        notificationArea.classList.remove('show');
       }
 
       serviceSelect.addEventListener('change', updatePrice);
@@ -641,12 +681,26 @@
         const carpetWeight = getCarpetWeight();
 
         if (!pickupLocation || !clientName || !clientPhone) {
-          alert('Please fill in all required fields.');
+          bookingForm.reportValidity();
           return;
         }
 
         if (service === 'carpet' && carpetWeight <= 20) {
           alert('For carpet cleaning, weight must be over 20 kg (price = 1200 KSh per kg). Please adjust weight or choose another service.');
+          carpetWeightInput.focus();
+          return;
+        }
+
+        if (pickupTime < '06:00' || pickupTime > '21:00') {
+          alert('Preferred time must be between 6:00 AM and 9:00 PM.');
+          document.getElementById('pickupTime').focus();
+          return;
+        }
+
+        const phoneDigits = clientPhone.replace(/\D/g, '');
+        if (phoneDigits.length < 9 || phoneDigits.length > 15) {
+          alert('Please enter a valid phone number with 9 to 15 digits.');
+          document.getElementById('clientPhone').focus();
           return;
         }
 
@@ -660,20 +714,28 @@
         else if (service === 'vacuum') serviceDisplay = 'Vacuum car wash (550 KSh)';
         else if (service === 'carpet') serviceDisplay = `Carpet cleaning (${carpetWeight} kg × 1200 = ${(carpetWeight * 1200).toLocaleString()} KSh)`;
 
-        const nextStepMessage = `
-          <strong><i class="fas fa-check-circle" style="color:#1e7a6b;"></i> Booking confirmed!</strong><br>
-          <span style="font-size:0.95rem; display:block; margin-top:6px;">
-            Thank you, ${clientName}. Your <strong>${serviceDisplay}</strong> has been scheduled.<br>
-            <i class="fas fa-location-dot"></i> Pick-up: ${pickupLocation} at ${pickupTime}<br>
-            <i class="fas fa-note-sticky"></i> Instructions: ${instructions}<br>
-            <i class="fas fa-receipt"></i> Total: <strong>${totalPrice.toLocaleString()} KSh</strong><br>
-            <span style="background:#1e6b6b; color:white; padding:0.2rem 0.8rem; border-radius:30px; display:inline-block; margin-top:10px;">
-              <i class="fas fa-arrow-right"></i> Next step: Our team will call you within 15 minutes to confirm pickup.
-            </span>
-          </span>
-        `;
+        notificationMessage.replaceChildren();
 
-        notificationMessage.innerHTML = nextStepMessage;
+        const heading = document.createElement('strong');
+        heading.textContent = 'Booking confirmed!';
+        notificationMessage.append(heading);
+
+        const details = document.createElement('span');
+        details.style.fontSize = '0.95rem';
+        details.style.display = 'block';
+        details.style.marginTop = '6px';
+        details.append(
+          `Thank you, ${clientName}. Your ${serviceDisplay} has been scheduled.\n`,
+          `Pick-up: ${pickupLocation} at ${pickupTime}\n`,
+          `Instructions: ${instructions}\n`,
+          `Total: ${totalPrice.toLocaleString()} KSh\n`
+        );
+        notificationMessage.append(details);
+
+        const nextStep = document.createElement('span');
+        nextStep.textContent = 'Next step: Our team will call you within 15 minutes to confirm pickup.';
+        nextStep.style.cssText = 'background:#1e6b6b;color:white;padding:0.2rem 0.8rem;border-radius:30px;display:inline-block;margin-top:10px;';
+        notificationMessage.append(nextStep);
         notificationArea.classList.add('show');
         notificationArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
