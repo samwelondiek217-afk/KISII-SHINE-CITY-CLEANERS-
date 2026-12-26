@@ -15,7 +15,7 @@
     }
 
     body {
-      background: linear-gradient(145.deg, #f6f9fc 0%, #e9f0f5 100%);
+      background: linear-gradient(145:deg, #f6f9fc 0%, #e9f0f5 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
